@@ -75,9 +75,11 @@ h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;letter-spacin
 .brand{display:flex;align-items:center;gap:14px}
 .brand-logo{height:58px;width:auto;display:block;filter:drop-shadow(0 0 14px rgba(41,230,255,.35))}
 .brand-pub{font-weight:700;letter-spacing:.08em;font-size:13px;line-height:1.35;color:#fff}
+.brand-pub span{display:block}
 .brand-pub small{display:block;font-weight:500;letter-spacing:0;color:#8ba3b0;font-size:12px}
-nav.main{display:flex;flex-wrap:wrap;gap:4px}
-nav.main a{text-decoration:none;font-size:14px;font-weight:600;padding:10px 13px;border-radius:999px;color:#c8d8de;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
+nav.main{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;max-width:100%}
+nav.main::-webkit-scrollbar{display:none}
+nav.main a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;padding:10px 13px;border-radius:999px;color:#c8d8de;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
 nav.main a:hover,nav.main a.active{background:var(--cyan-soft);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(41,230,255,.28)}
 .lang-switch{display:flex;align-items:center;gap:2px;color:#5f6f66;font-size:13px}
 .lang-btn{background:none;border:0;color:#c8d8de;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;padding:8px 7px;cursor:pointer;border-radius:8px;transition:color .2s ease}
@@ -111,8 +113,10 @@ nav.main a:hover,nav.main a.active{background:var(--cyan-soft);color:var(--cyan)
   filter:blur(10px);animation:hero-drift 14s ease-in-out infinite alternate;
 }
 @keyframes hero-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-46px,34px) scale(1.08)}}
-.hero-logo{width:100%;max-width:560px;height:auto;display:block;margin:4px 0 18px;filter:drop-shadow(0 0 26px rgba(41,230,255,.30)) drop-shadow(0 0 60px rgba(255,122,26,.12))}
-.hero .tagline{font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:clamp(13px,1.6vw,16px);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 14px;max-width:none}
+.hero-logo-wrap{position:relative;margin:4px 0 18px}
+.hero-logo-wrap::before{content:"";position:absolute;inset:-34px -48px;border-radius:50%;background:radial-gradient(closest-side,rgba(41,230,255,.22),rgba(255,122,26,.10) 55%,transparent 78%);filter:blur(8px);animation:logo-glow 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes logo-glow{from{opacity:.55;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
+.hero-logo{position:relative;z-index:1;width:100%;max-width:560px;height:auto;display:block;margin:0;filter:drop-shadow(0 0 26px rgba(41,230,255,.30)) drop-shadow(0 0 60px rgba(255,122,26,.12))}
 .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center;max-width:1060px;margin:0 auto}
 .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px;display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
@@ -129,18 +133,24 @@ nav.main a:hover,nav.main a.active{background:var(--cyan-soft);color:var(--cyan)
 .btn-primary:hover{box-shadow:0 12px 36px rgba(41,230,255,.5),0 0 0 1px rgba(41,230,255,.55)}
 .btn-ghost{background:rgba(255,255,255,.05);color:#fff;border-color:rgba(41,230,255,.4);backdrop-filter:blur(8px)}
 .btn-ghost:hover{border-color:var(--cyan);box-shadow:0 0 24px rgba(41,230,255,.22)}
+.btn-buy{background:linear-gradient(120deg,#ffab52,#ff7a1a);color:#2a1602;box-shadow:0 8px 30px rgba(255,122,26,.45),0 0 0 1px rgba(255,122,26,.5)}
+.btn-buy::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}
+.btn-buy:hover{box-shadow:0 12px 40px rgba(255,122,26,.6),0 0 0 1px rgba(255,122,26,.65)}
 .btn-dark{background:#eef4f6;color:#04060b}
 .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
 .hero-note{font-size:13px;color:#8ba3b0;margin-top:16px}
+/* Trust strip under the hero */
+.trust-strip{position:relative;z-index:1;max-width:1060px;margin:36px auto 0;padding:13px 20px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;color:#a9c6d2;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 /* hero entrance */
 @keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero .eyebrow,.hero h1,.hero p,.hero .cta-row,.hero .hero-note,.hero-logo{animation:rise-in .8s cubic-bezier(.2,.7,.2,1) both}
-.hero h1{animation-delay:.08s}.hero p{animation-delay:.16s}.hero .cta-row{animation-delay:.24s}.hero .hero-note{animation-delay:.32s}
+.hero .eyebrow,.hero h1,.hero p,.hero .cta-row,.hero .hero-note,.hero-logo,.hero .trust-strip{animation:rise-in .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}.hero p{animation-delay:.16s}.hero .cta-row{animation-delay:.24s}.hero .hero-note{animation-delay:.32s}.hero .trust-strip{animation-delay:.4s}
 
 /* Hero screenshot - real interface capture */
 .hero-shot{position:relative}
-.hero-shot::before{content:"";position:absolute;inset:-14px;border-radius:22px;background:radial-gradient(60% 60% at 50% 50%,rgba(41,230,255,.16),transparent 75%);filter:blur(6px);z-index:0}
-.hero-shot img{position:relative;z-index:1;width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(41,230,255,.30);box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 44px rgba(41,230,255,.10)}
+.hero-shot::before{content:"";position:absolute;inset:-14px;border-radius:22px;background:radial-gradient(60% 60% at 50% 50%,rgba(41,230,255,.16),transparent 75%);filter:blur(6px);z-index:0;animation:shot-glow 6s ease-in-out infinite alternate}
+@keyframes shot-glow{from{opacity:.55}to{opacity:1}}
+.hero-shot img{position:relative;z-index:1;width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(41,230,255,.45);box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 44px rgba(41,230,255,.10),0 0 60px rgba(41,230,255,.18)}
 .caption{font-size:12px;color:#8ba3b0;text-align:center;margin-top:12px}
 
 /* Videos */
@@ -175,7 +185,24 @@ nav.main a:hover,nav.main a.active{background:var(--cyan-soft);color:var(--cyan)
 .play-badge svg{width:32px;height:32px;fill:#fff;margin-left:5px}
 .play-badge:hover,.play-badge:focus-visible{background:linear-gradient(140deg,#37e9ff,#0096c7);transform:scale(1.06)}
 .video-wrap.is-playing .play-badge{opacity:0;pointer-events:none;animation:none}
-@media (prefers-reduced-motion: reduce){ .play-badge{transition:none;animation:none} .hero::after{animation:none} .btn-primary::after{animation:none} }
+@media (prefers-reduced-motion: reduce){ .play-badge{transition:none;animation:none} .hero::after{animation:none} .btn-primary::after{animation:none} .btn-buy::after{animation:none} .hero-logo-wrap::before{animation:none} .hero-shot::before{animation:none} }
+
+/* Purchase — pricing centerpiece */
+.price-card{margin-top:26px;background:var(--glass);border:1px solid rgba(255,122,26,.5);border-radius:22px;padding:30px 28px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(255,122,26,.14);text-align:center}
+.price-amount{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:clamp(52px,8vw,76px);line-height:1;letter-spacing:-.03em;background:linear-gradient(92deg,#fff 20%,#ffb066 60%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.price-terms{color:var(--muted);font-size:15px;margin:12px 0 0}
+.pay-options{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;text-align:left}
+.pay-card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.pay-card h3{font-size:17px;margin:0}
+.pay-card p{margin:0;color:var(--muted);font-size:14.5px}
+.pay-card .btn{width:100%}
+.zelle-id{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(4,6,11,.55);border:1px solid var(--line-soft);border-radius:10px;padding:10px 12px}
+.zelle-id code{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:#dff3ff;word-break:break-all}
+.copy-btn{flex:0 0 auto;min-height:38px;padding:8px 14px;border-radius:999px;border:1px solid rgba(41,230,255,.4);background:rgba(41,230,255,.10);color:var(--cyan);font-weight:700;font-size:13px;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.copy-btn:hover{background:rgba(41,230,255,.2)}
+.copy-btn.copied{border-color:rgba(255,122,26,.6);color:#ffb066;background:rgba(255,122,26,.14)}
+.license-note{margin:24px 0 0;color:var(--muted);font-size:14.5px;text-align:center}
+.license-note a{color:var(--cyan);font-weight:600}
 
 /* Sections */
 .section{position:relative;padding:56px 22px;border-top:1px solid var(--line-soft);scroll-margin-top:96px}
@@ -271,17 +298,22 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
 .reveal.visible{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .hero .eyebrow,.hero h1,.hero p,.hero .cta-row,.hero .hero-note,.hero-logo{animation:none}
+  .hero .eyebrow,.hero h1,.hero p,.hero .cta-row,.hero .hero-note,.hero-logo,.hero .trust-strip{animation:none}
 }
 
 @media(max-width:820px){
   .brand-logo{height:46px}
   .hero-grid,.two{grid-template-columns:1fr}
   .grid3,.gallery,.steps,.videos,.func-gallery,.explainers{grid-template-columns:1fr}
-  .section{padding:40px 16px;scroll-margin-top:172px}
+  .section{padding:40px 16px;scroll-margin-top:124px}
   .hero{padding:44px 16px}
   .sites-top{padding:8px 14px}
+  .brand{order:1}
+  .lang-switch{order:2}
+  nav.main{order:3;flex:1 1 100%;gap:2px}
   nav.main a{padding:8px 10px;font-size:13px}
+  .pay-options{grid-template-columns:1fr}
+  .price-card{padding:24px 18px}
   th,td{padding:11px 12px;font-size:13.5px}
 }
 
@@ -295,7 +327,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
   <header class="sites-top">
     <div class="brand">
       <img class="brand-logo" src="assets/img-logo.jpg" alt="RFVEKTRA System Suite logo" width="977" height="536">
-      <div class="brand-pub">RF AUDIO PRO<small>rfaudiopro.com</small></div>
+      <div class="brand-pub">RF AUDIO PRO<span>NERIO SONIDO</span><small>rfaudiopro.com</small></div>
     </div>
     <nav class="main" aria-label="Site navigation">
       <a href="#inicio" class="active">Home</a>
@@ -318,12 +350,11 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
       <div>
         <div class="eyebrow">Audio analysis and measurement software</div>
         <h1 class="sr-only">RFVEKTRA System Suite</h1>
-        <img class="hero-logo" src="assets/img-logo.jpg" alt="RFVEKTRA System Suite logo — Integrated System Measurement &amp; Control Engine" width="977" height="536">
-        <p class="tagline">Integrated System Measurement &amp; Control Engine</p>
+        <div class="hero-logo-wrap"><img class="hero-logo" src="assets/img-logo.jpg" alt="RFVEKTRA System Suite logo — Integrated System Measurement &amp; Control Engine" width="977" height="536"></div>
         <p>Analyze and measure audio systems in real time. Tune, verify and document your system with clear measurements, built for live and studio work.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#descargar">Free demo</a>
-          <a class="btn btn-ghost" href="#comprar">Buy the full version</a>
+          <a class="btn btn-buy" href="#comprar">Buy the full version — $600</a>
         </div>
         <p class="hero-note">Free demo available now · Full version with all features, license included</p>
       </div>
@@ -332,6 +363,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
         <div class="caption">The RFVEKTRA interface in use</div>
       </div>
     </div>
+    <div class="trust-strip">9 functions · Real-time measurement · Windows &amp; macOS · Lifetime license · No subscription</div>
   </section>
 
   <section class="section" id="que-es">
@@ -584,7 +616,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
           <tbody>
             <tr><th scope="row">Features</th><td>Limited</td><td class="check">All ✓</td></tr>
             <tr><th scope="row">License</th><td class="dash">— Not included</td><td class="check">License included ✓</td></tr>
-            <tr><th scope="row">Availability</th><td>Available for Windows and macOS</td><td>Coming soon: purchase available</td></tr>
+            <tr><th scope="row">Availability</th><td>Available for Windows and macOS</td><td>Available now — $600</td></tr>
           </tbody>
         </table>
       </div>
@@ -595,7 +627,22 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
     <div class="section-inner">
       <div class="kicker">Purchase</div>
       <h2>Buy</h2>
-      <p class="lead">Coming soon: purchase available. Write to us for more information: <a href="mailto:Rafaelf10@rfaudiopro.com">Rafaelf10@rfaudiopro.com</a></p>
+      <div class="price-card">
+        <div class="price-amount">$600</div>
+        <p class="price-terms">One-time payment · Lifetime license · No subscription</p>
+        <div class="pay-options">
+          <div class="pay-card">
+            <a class="btn btn-buy" href="https://paypal.me/Rafaelf10/600" target="_blank" rel="noopener">Pay with PayPal — $600</a>
+          </div>
+          <div class="pay-card">
+            <h3>Pay with Zelle — $600</h3>
+            <p>Send $600 via Zelle to:</p>
+            <div class="zelle-id"><code>rafaelhernandofranco@gmail.com</code><button type="button" class="copy-btn" data-copy="rafaelhernandofranco@gmail.com">Copy</button></div>
+            <div class="zelle-id"><code>+1 (407) 928-4247</code><button type="button" class="copy-btn" data-copy="+1 (407) 928-4247">Copy</button></div>
+          </div>
+        </div>
+        <p class="license-note"><span>After paying, email your Machine ID to</span> <a href="mailto:Rafaelf10@rfaudiopro.com">Rafaelf10@rfaudiopro.com</a> <span>and we'll send your perpetual license.</span></p>
+      </div>
       <div class="two">
         <div class="card"><h3>System requirements</h3><ul><li>Operating system: Windows and macOS</li><li>Compatible audio interface</li><li>Measurement microphone (recommended)</li></ul></div>
         <div class="card"><h3>Support</h3><ul><li>Email: <a href="mailto:Rafaelf10@rfaudiopro.com">Rafaelf10@rfaudiopro.com</a></li><li><a href="mailto:nerio.fernandez@gmail.com">nerio.fernandez@gmail.com</a></li><li><a href="mailto:rafaelhernandofranco@gmail.com">rafaelhernandofranco@gmail.com</a></li><li>Write to us for more information about the demo and the full version</li></ul></div>
@@ -608,7 +655,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
       <div class="kicker">FAQ</div>
       <h2>Frequently asked questions</h2>
       <details><summary>When will the demo be available?</summary><p>Yes — the free demo is available now for Windows and macOS, in the download section on this page.</p></details>
-      <details><summary>How do I buy the full version?</summary><p>Coming soon: purchase available. In the meantime, write to us at <a href="mailto:Rafaelf10@rfaudiopro.com">Rafaelf10@rfaudiopro.com</a> for more information. The full version includes all the features and the license.</p></details>
+      <details><summary>How do I buy the full version?</summary><p><span>Pay $600 with PayPal or Zelle in the Purchase section above.</span> <span>After paying, email your Machine ID to</span> <a href="mailto:Rafaelf10@rfaudiopro.com">Rafaelf10@rfaudiopro.com</a> <span>and we'll send your perpetual license.</span></p></details>
       <details><summary>What systems does RFVEKTRA run on?</summary><p>On Windows and macOS. You need a compatible audio interface, and a measurement microphone is recommended.</p></details>
     </div>
   </section>
@@ -674,6 +721,16 @@ var EN_ES = {
   "Coming soon: purchase available":"Próximamente: compra disponible",
   "Download demo for Windows":"Descargar demo para Windows","Download demo for macOS":"Descargar demo para macOS","Available for Windows and macOS":"Disponible para Windows y macOS",
   "Purchase":"Compra",
+  "One-time payment · Lifetime license · No subscription":"Pago único · Licencia de por vida · Sin suscripción",
+  "Pay with PayPal — $600":"Pagar con PayPal — $600","Pay with Zelle — $600":"Pagar con Zelle — $600",
+  "Send $600 via Zelle to:":"Envía $600 por Zelle a:",
+  "After paying, email your Machine ID to":"Después de pagar, envía tu Machine ID a",
+  "and we'll send your perpetual license.":"y te enviaremos tu licencia perpetua.",
+  "Available now — $600":"Disponible ahora — $600",
+  "Pay $600 with PayPal or Zelle in the Purchase section above.":"Paga $600 con PayPal o Zelle en la sección de Compra de arriba.",
+  "Buy the full version — $600":"Comprar versión completa — $600",
+  "Copy":"Copiar","Copied":"Copiado",
+  "9 functions · Real-time measurement · Windows & macOS · Lifetime license · No subscription":"9 funciones · Medición en tiempo real · Windows y macOS · Licencia de por vida · Sin suscripción",
   "Coming soon: purchase available. Write to us for more information:":"Próximamente: compra disponible. Escríbenos para más información:",
   "System requirements":"Requisitos del sistema","Operating system: Windows and macOS":"Sistema operativo: Windows y macOS","Compatible audio interface":"Interfaz de audio compatible","Measurement microphone (recommended)":"Micrófono de medición (recomendado)",
   "Email:":"Correo:","Write to us for more information about the demo and the full version":"Escríbenos para más información sobre la demo y la versión completa",
@@ -793,6 +850,31 @@ document.querySelectorAll('.video-wrap').forEach(function(wrap){
   });
   v.addEventListener('pause', function(){ wrap.classList.remove('is-playing'); });
   v.addEventListener('ended', function(){ wrap.classList.remove('is-playing'); });
+});
+/* Copy buttons (Zelle identifiers): copy to clipboard with a short
+   "Copied"/"Copiado" confirmation, then restore the label. */
+document.querySelectorAll('.copy-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var text = btn.getAttribute('data-copy') || '';
+    var showDone = function(){
+      btn.textContent = currentLang === 'es' ? 'Copiado' : 'Copied';
+      btn.classList.add('copied');
+      setTimeout(function(){
+        btn.textContent = currentLang === 'es' ? 'Copiar' : 'Copy';
+        btn.classList.remove('copied');
+      }, 1600);
+    };
+    var fallback = function(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(showDone, function(){ fallback(); showDone(); });
+    } else { fallback(); showDone(); }
+  });
 });
 </script>
 
