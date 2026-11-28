@@ -141,6 +141,12 @@ nav.main a:hover,nav.main a.active{background:var(--cyan-soft);color:var(--cyan)
 .hero-note{font-size:13px;color:#8ba3b0;margin-top:16px}
 .demo-note{font-size:13px;color:#8ba3b0;margin-top:14px}
 .coming-soon{font-size:32px;font-weight:800;letter-spacing:.06em;color:#29e6ff;margin-top:20px;text-shadow:0 0 24px rgba(41,230,255,.45)}
+.plugins-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.plugin-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.plugin-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.plugin-card .plugin-name{font-family:"Archivo",sans-serif;font-size:34px;font-weight:800;letter-spacing:.08em;margin:0}
+.plugin-seal{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e8b64c;border:1px solid rgba(232,182,76,.6);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.plugin-badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#29e6ff;border:1px solid rgba(41,230,255,.5);border-radius:999px;padding:6px 14px}
 /* Trust strip under the hero */
 .trust-strip{position:relative;z-index:1;max-width:1060px;margin:36px auto 0;padding:13px 20px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;color:#a9c6d2;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 /* hero entrance */
@@ -315,6 +321,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
   nav.main{order:3;flex:1 1 100%;gap:2px}
   nav.main a{padding:8px 10px;font-size:13px}
   .pay-options{grid-template-columns:1fr}
+  .plugins-grid{grid-template-columns:1fr}
   .price-card{padding:24px 18px}
   th,td{padding:11px 12px;font-size:13.5px}
 }
@@ -612,6 +619,45 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
     </div>
   </section>
 
+  <section class="section" id="plugins">
+    <div class="section-inner">
+      <div class="kicker">Plugins</div>
+      <h2>Beta plugins</h2>
+      <p class="lead">Download the RF AUDIO PRO beta — RF SCULPT, Stereo Analyzer, RFAI PRO and RFAI PRO 2.</p>
+      <div class="plugins-grid">
+        <article class="card plugin-card">
+          <div class="plugin-head">
+            <h3 class="plugin-name">RF SCULPT</h3>
+            <span class="plugin-badge">Beta</span>
+          </div>
+        </article>
+        <article class="card plugin-card">
+          <div class="plugin-head">
+            <h3 class="plugin-name">Stereo Analyzer</h3>
+            <span class="plugin-badge">Beta</span>
+          </div>
+        </article>
+        <article class="card plugin-card">
+          <div class="plugin-head">
+            <h3 class="plugin-name">RFAI PRO</h3>
+            <span class="plugin-badge">Beta</span>
+          </div>
+        </article>
+        <article class="card plugin-card">
+          <div class="plugin-head">
+            <h3 class="plugin-name">RFAI PRO 2</h3>
+            <span class="plugin-badge">Beta</span>
+          </div>
+        </article>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/rafaelhernandofranco-dot/updates/releases/latest/download/RF_AUDIO_PRO.pkg" target="_blank" rel="noopener">Download for Mac (.pkg)</a>
+        <a class="btn btn-dark" href="https://github.com/rafaelhernandofranco-dot/updates/releases/latest/download/RF_AUDIO_PRO_Setup.exe" target="_blank" rel="noopener">Download for Windows (.exe)</a>
+      </div>
+      <p class="demo-note">Download and open the file — it installs itself.</p>
+    </div>
+  </section>
+
   <section class="section" id="descargar">
     <div class="section-inner">
       <div class="kicker">Download</div>
@@ -730,6 +776,10 @@ var EN_ES = {
   "Tutorials":"Tutoriales","Video tutorials":"Tutoriales en video",
   "Step-by-step video tutorials for every RFVEKTRA function — Auto EQ, Auto FIR, Finder, Auto Align and more.":"Tutoriales en video paso a paso para cada función de RFVEKTRA — Auto EQ, Auto FIR, Finder, Auto Align y más.",
   "Coming soon":"Próximamente",
+  "Beta plugins":"Plugins beta",
+  "Download the RF AUDIO PRO beta — RF SCULPT, Stereo Analyzer, RFAI PRO and RFAI PRO 2.":"Descarga el beta de RF AUDIO PRO — RF SCULPT, Stereo Analyzer, RFAI PRO y RFAI PRO 2.",
+  "Download for Mac (.pkg)":"Descargar para Mac (.pkg)","Download for Windows (.exe)":"Descargar para Windows (.exe)",
+  "Download and open the file — it installs itself.":"Descarga y abre el archivo — se instala solo.",
   "Free demo and full version":"Demo gratuita y versión completa",
   "Try RFVEKTRA with the free demo, or work without limits with the full version.":"Prueba RFVEKTRA con la demo gratuita, o trabaja sin límites con la versión completa.",
   "Full version":"Versión completa","Limited":"Limitadas","All ✓":"Todas ✓","License":"Licencia","— Not included":"— No incluida","License included ✓":"Licencia incluida ✓","Availability":"Disponibilidad",
