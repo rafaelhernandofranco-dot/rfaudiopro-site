@@ -141,12 +141,24 @@ nav.main a:hover,nav.main a.active{background:var(--cyan-soft);color:var(--cyan)
 .hero-note{font-size:13px;color:#8ba3b0;margin-top:16px}
 .demo-note{font-size:13px;color:#8ba3b0;margin-top:14px}
 .coming-soon{font-size:32px;font-weight:800;letter-spacing:.06em;color:#29e6ff;margin-top:20px;text-shadow:0 0 24px rgba(41,230,255,.45)}
-.plugins-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
-.plugin-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.plugin-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.plugin-card .plugin-name{font-family:"Archivo",sans-serif;font-size:34px;font-weight:800;letter-spacing:.08em;margin:0}
-.plugin-seal{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e8b64c;border:1px solid rgba(232,182,76,.6);border-radius:999px;padding:5px 12px;white-space:nowrap}
-.plugin-badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#29e6ff;border:1px solid rgba(41,230,255,.5);border-radius:999px;padding:6px 14px}
+/* Plugins: small button in the top nav + compact modal window (VEKTRA stays the star) */
+nav.main button.nav-plugins{flex:0 0 auto;white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:600;padding:10px 13px;border-radius:999px;color:var(--cyan);background:transparent;border:1px solid rgba(41,230,255,.5);cursor:pointer;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
+nav.main button.nav-plugins:hover{background:var(--cyan-soft);box-shadow:0 0 18px rgba(41,230,255,.22)}
+.plugins-modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(2,4,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:88px 16px 16px}
+.plugins-modal-backdrop.open{display:flex}
+.plugins-modal{width:100%;max-width:560px;background:linear-gradient(180deg,#0a1220,#05080f);border:1px solid rgba(41,230,255,.35);border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 40px rgba(41,230,255,.10);padding:20px 24px 24px;animation:modal-in .22s ease both}
+@keyframes modal-in{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+.plugins-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.plugins-modal-head h3{font-size:21px;font-weight:800;letter-spacing:.02em}
+.plugins-close{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(41,230,255,.45);background:rgba(255,255,255,.04);color:var(--cyan);font-size:19px;line-height:1;cursor:pointer;transition:background .2s ease}
+.plugins-close:hover{background:var(--cyan-soft)}
+.plugins-modal-lead{color:#8ba3b0;font-size:14px;margin:6px 0 0}
+.plugins-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.plugins-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.03)}
+.plugins-item-name{font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.06em;font-size:16px;color:#fff}
+.plugin-badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#29e6ff;border:1px solid rgba(41,230,255,.5);border-radius:999px;padding:5px 11px}
+.plugins-modal .cta-row{margin-top:20px}
+.plugins-modal .btn{font-size:13.5px;padding:11px 18px;min-height:42px}
 /* Trust strip under the hero */
 .trust-strip{position:relative;z-index:1;max-width:1060px;margin:36px auto 0;padding:13px 20px;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.08em;color:#a9c6d2;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 /* hero entrance */
@@ -320,8 +332,8 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
   .lang-switch{order:2}
   nav.main{order:3;flex:1 1 100%;gap:2px}
   nav.main a{padding:8px 10px;font-size:13px}
+  nav.main button.nav-plugins{padding:8px 10px;font-size:13px}
   .pay-options{grid-template-columns:1fr}
-  .plugins-grid{grid-template-columns:1fr}
   .price-card{padding:24px 18px}
   th,td{padding:11px 12px;font-size:13.5px}
 }
@@ -346,6 +358,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
       <a href="#descargar">Download</a>
       <a href="#comprar">Buy</a>
       <a href="#soporte">Support</a>
+      <button type="button" class="nav-plugins" id="plugins-open-btn">Plugins</button>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
@@ -353,6 +366,28 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
       <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
     </div>
   </header>
+
+  <!-- Plugins: small window opened from the top nav -->
+  <div class="plugins-modal-backdrop" id="plugins-modal" role="dialog" aria-modal="true" aria-labelledby="plugins-modal-title">
+    <div class="plugins-modal">
+      <div class="plugins-modal-head">
+        <h3 id="plugins-modal-title">Plugins</h3>
+        <button type="button" class="plugins-close" id="plugins-close-btn" aria-label="Close">×</button>
+      </div>
+      <p class="plugins-modal-lead">Beta plugins</p>
+      <ul class="plugins-list">
+        <li class="plugins-item"><span class="plugins-item-name">RF SCULPT</span><span class="plugin-badge">Beta</span></li>
+        <li class="plugins-item"><span class="plugins-item-name">Stereo Analyzer</span><span class="plugin-badge">Beta</span></li>
+        <li class="plugins-item"><span class="plugins-item-name">RFAI PRO</span><span class="plugin-badge">Beta</span></li>
+        <li class="plugins-item"><span class="plugins-item-name">RFAI PRO 2</span><span class="plugin-badge">Beta</span></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/rafaelhernandofranco-dot/updates/releases/latest/download/RF_AUDIO_PRO.pkg" target="_blank" rel="noopener">Download for Mac (.pkg)</a>
+        <a class="btn btn-dark" href="https://github.com/rafaelhernandofranco-dot/updates/releases/latest/download/RF_AUDIO_PRO_Setup.exe" target="_blank" rel="noopener">Download for Windows (.exe)</a>
+      </div>
+      <p class="demo-note">Download and open the file — it installs itself.</p>
+    </div>
+  </div>
 
   <section class="hero" id="inicio">
     <div class="hero-grid">
@@ -619,45 +654,6 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
     </div>
   </section>
 
-  <section class="section" id="plugins">
-    <div class="section-inner">
-      <div class="kicker">Plugins</div>
-      <h2>Beta plugins</h2>
-      <p class="lead">Download the RF AUDIO PRO beta — RF SCULPT, Stereo Analyzer, RFAI PRO and RFAI PRO 2.</p>
-      <div class="plugins-grid">
-        <article class="card plugin-card">
-          <div class="plugin-head">
-            <h3 class="plugin-name">RF SCULPT</h3>
-            <span class="plugin-badge">Beta</span>
-          </div>
-        </article>
-        <article class="card plugin-card">
-          <div class="plugin-head">
-            <h3 class="plugin-name">Stereo Analyzer</h3>
-            <span class="plugin-badge">Beta</span>
-          </div>
-        </article>
-        <article class="card plugin-card">
-          <div class="plugin-head">
-            <h3 class="plugin-name">RFAI PRO</h3>
-            <span class="plugin-badge">Beta</span>
-          </div>
-        </article>
-        <article class="card plugin-card">
-          <div class="plugin-head">
-            <h3 class="plugin-name">RFAI PRO 2</h3>
-            <span class="plugin-badge">Beta</span>
-          </div>
-        </article>
-      </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/rafaelhernandofranco-dot/updates/releases/latest/download/RF_AUDIO_PRO.pkg" target="_blank" rel="noopener">Download for Mac (.pkg)</a>
-        <a class="btn btn-dark" href="https://github.com/rafaelhernandofranco-dot/updates/releases/latest/download/RF_AUDIO_PRO_Setup.exe" target="_blank" rel="noopener">Download for Windows (.exe)</a>
-      </div>
-      <p class="demo-note">Download and open the file — it installs itself.</p>
-    </div>
-  </section>
-
   <section class="section" id="descargar">
     <div class="section-inner">
       <div class="kicker">Download</div>
@@ -734,6 +730,17 @@ document.querySelectorAll('nav.main a').forEach(function(a){
   });
 });
 
+/* ===== Plugins modal: small window from the top nav ===== */
+var pluginsModal = document.getElementById('plugins-modal');
+function openPlugins(){ pluginsModal.classList.add('open'); document.body.style.overflow='hidden'; }
+function closePlugins(){ pluginsModal.classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('plugins-open-btn').addEventListener('click', openPlugins);
+document.getElementById('plugins-close-btn').addEventListener('click', closePlugins);
+pluginsModal.addEventListener('click', function(e){ if(e.target === pluginsModal){ closePlugins(); } });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && pluginsModal.classList.contains('open')){ closePlugins(); }
+});
+
 /* ===== Language switcher EN | ES (default: English) ===== */
 var EN_ES = {
   "Home":"Inicio","Features":"Funciones","Screenshots":"Capturas","Download":"Descargar","Buy":"Comprar","Support":"Soporte",
@@ -777,7 +784,6 @@ var EN_ES = {
   "Step-by-step video tutorials for every RFVEKTRA function — Auto EQ, Auto FIR, Finder, Auto Align and more.":"Tutoriales en video paso a paso para cada función de RFVEKTRA — Auto EQ, Auto FIR, Finder, Auto Align y más.",
   "Coming soon":"Próximamente",
   "Beta plugins":"Plugins beta",
-  "Download the RF AUDIO PRO beta — RF SCULPT, Stereo Analyzer, RFAI PRO and RFAI PRO 2.":"Descarga el beta de RF AUDIO PRO — RF SCULPT, Stereo Analyzer, RFAI PRO y RFAI PRO 2.",
   "Download for Mac (.pkg)":"Descargar para Mac (.pkg)","Download for Windows (.exe)":"Descargar para Windows (.exe)",
   "Download and open the file — it installs itself.":"Descarga y abre el archivo — se instala solo.",
   "Free demo and full version":"Demo gratuita y versión completa",
