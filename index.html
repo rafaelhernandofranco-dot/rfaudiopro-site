@@ -79,8 +79,9 @@ h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;letter-spacin
 .brand-pub small{display:block;font-weight:500;letter-spacing:0;color:#8ba3b0;font-size:12px}
 nav.main{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;max-width:100%}
 nav.main::-webkit-scrollbar{display:none}
-nav.main a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;padding:10px 13px;border-radius:999px;color:#c8d8de;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
-nav.main a:hover,nav.main a.active{background:var(--cyan-soft);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(41,230,255,.28)}
+nav.main a{flex:0 0 auto;white-space:nowrap;text-decoration:none;font-size:14px;font-weight:600;padding:10px 13px;border-radius:999px;color:var(--cyan);background:var(--cyan-soft);box-shadow:inset 0 0 0 1px rgba(41,230,255,.28);transition:color .2s ease,background .2s ease,box-shadow .2s ease}
+nav.main a:hover{background:rgba(41,230,255,.22);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(41,230,255,.4)}
+nav.main a.active{background:rgba(41,230,255,.22);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(41,230,255,.45),0 0 16px rgba(41,230,255,.16)}
 .lang-switch{display:flex;align-items:center;gap:2px;color:#5f6f66;font-size:13px}
 .lang-btn{background:none;border:0;color:#c8d8de;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;padding:8px 7px;cursor:pointer;border-radius:8px;transition:color .2s ease}
 .lang-btn:hover{color:var(--cyan)}
@@ -142,8 +143,8 @@ nav.main a:hover,nav.main a.active{background:var(--cyan-soft);color:var(--cyan)
 .demo-note{font-size:13px;color:#8ba3b0;margin-top:14px}
 .coming-soon{font-size:32px;font-weight:800;letter-spacing:.06em;color:#29e6ff;margin-top:20px;text-shadow:0 0 24px rgba(41,230,255,.45)}
 /* Plugins: small button in the top nav + compact modal window (VEKTRA stays the star) */
-nav.main button.nav-plugins{flex:0 0 auto;white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:600;padding:10px 13px;border-radius:999px;color:#c8d8de;background:transparent;border:0;cursor:pointer;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
-nav.main button.nav-plugins:hover{background:var(--cyan-soft);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(41,230,255,.28)}
+nav.main button.nav-plugins{flex:0 0 auto;white-space:nowrap;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:600;padding:10px 13px;border-radius:999px;color:var(--cyan);background:var(--cyan-soft);box-shadow:inset 0 0 0 1px rgba(41,230,255,.28);border:0;cursor:pointer;transition:color .2s ease,background .2s ease,box-shadow .2s ease}
+nav.main button.nav-plugins:hover{background:rgba(41,230,255,.22);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(41,230,255,.4)}
 .plugins-modal-backdrop{position:fixed;inset:0;z-index:200;background:rgba(2,4,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:88px 16px 16px}
 .plugins-modal-backdrop.open{display:flex}
 .plugins-modal{width:100%;max-width:560px;background:linear-gradient(180deg,#0a1220,#05080f);border:1px solid rgba(41,230,255,.35);border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 40px rgba(41,230,255,.10);padding:20px 24px 24px;animation:modal-in .22s ease both}
