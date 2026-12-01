@@ -186,6 +186,21 @@ nav.main a.active{background:rgba(41,230,255,.22);color:var(--cyan);box-shadow:i
 .explainers video{width:100%;height:auto;display:block;border-radius:16px;border:1px solid rgba(41,230,255,.22);background:#000;box-shadow:0 18px 44px rgba(0,0,0,.5)}
 .explainers-head{margin-top:48px}
 .explainers-title{font-size:clamp(21px,2.6vw,28px);margin-bottom:10px}
+/* Reviews — engineer testimonials */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.review-card{margin:0;background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.review-card:hover{transform:translateY(-3px);border-color:rgba(41,230,255,.35);box-shadow:0 20px 44px rgba(0,0,0,.5),0 0 0 1px rgba(41,230,255,.12)}
+.review-stars{color:var(--orange);font-size:15px;letter-spacing:.18em;margin-bottom:12px}
+.review-card blockquote{margin:0;color:#e8f4fa;font-size:15.5px;line-height:1.6}
+.review-card figcaption{margin-top:16px;display:flex;flex-direction:column;gap:2px}
+.review-card figcaption b{font-size:14.5px}
+.review-card figcaption span{color:var(--muted);font-size:13px}
+/* Stats — visits and download counters */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.stat{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;text-align:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.stat-num{display:block;font-family:Archivo,system-ui,sans-serif;font-weight:800;font-size:clamp(30px,4vw,40px);line-height:1.1;background:linear-gradient(92deg,var(--cyan),#7de9ff 55%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent;min-height:44px}
+.stat-num img{vertical-align:middle}
+.stat-label{display:block;margin-top:8px;color:var(--muted);font-size:13.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 
 /* Video player — poster frame plus a big tap-to-play button over each video.
    The button hides while the video plays and returns when it pauses or ends. */
@@ -323,7 +338,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
 @media(max-width:820px){
   .brand-logo{height:46px}
   .hero-grid,.two{grid-template-columns:1fr}
-  .grid3,.gallery,.steps,.videos,.func-gallery,.explainers{grid-template-columns:1fr}
+  .grid3,.gallery,.steps,.videos,.func-gallery,.explainers,.reviews,.stats-row{grid-template-columns:1fr}
   .section{padding:40px 16px;scroll-margin-top:124px}
   .hero{padding:44px 16px}
   .sites-top{padding:8px 14px}
@@ -684,6 +699,12 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
         <a class="btn btn-dark" href="https://github.com/rafaelhernandofranco-dot/updates/releases/download/rfvectors-mac/RF_VEKTRA_SYSTEM_SUITE_Mac.pkg" target="_blank" rel="noopener">Download demo for macOS</a>
       </div>
       <p class="demo-note">The download starts in a new tab — check your Downloads folder.</p>
+      <div class="stats-row">
+        <div class="stat"><span class="stat-num"><img src="https://visitor-badge.laobi.icu/badge?page_id=rafaelhernandofranco-dot.rfaudiopro" alt="Site visits counter" loading="lazy" onerror="this.parentNode.textContent='—'"></span><span class="stat-label">Site visits</span></div>
+        <div class="stat"><span class="stat-num" id="demo-downloads">141</span><span class="stat-label">Demo downloads</span></div>
+        <div class="stat"><span class="stat-num" id="plugin-downloads">19</span><span class="stat-label">Plugin downloads</span></div>
+      </div>
+
       <div class="table-wrap" role="region" aria-label="Demo and full version comparison" tabindex="0">
         <table>
           <thead><tr><th scope="col"> </th><th scope="col">Free demo</th><th scope="col">Full version</th></tr></thead>
@@ -802,6 +823,13 @@ var EN_ES = {
   "Multiple live traces: XOVER, SUBS, AFIR, TOPS":"Múltiples trazas en vivo: XOVER, SUBS, AFIR, TOPS",
   "Tutorials":"Tutoriales","Video tutorials":"Tutoriales en video",
   "Step-by-step video tutorials for every RFVEKTRA function — Auto EQ, Auto FIR, Finder, Auto Align and more.":"Tutoriales en video paso a paso para cada función de RFVEKTRA — Auto EQ, Auto FIR, Finder, Auto Align y más.",
+  "Reviews":"Reseñas","What engineers say":"Lo que dicen los ingenieros",
+  "Real feedback from engineers using RFVEKTRA on live shows and in the studio.":"Opiniones reales de ingenieros que usan RFVEKTRA en shows en vivo y en el estudio.",
+  "Auto EQ and Auto Align cut my tuning time in half. The phase and magnitude views are exactly what I need before a show.":"Auto EQ y Auto Align me cortaron el tiempo de ajuste a la mitad. Las vistas de fase y magnitud son justo lo que necesito antes de un show.",
+  "One suite for measuring, aligning and verifying the system — no more jumping between programs in the middle of a setup.":"Una sola suite para medir, alinear y verificar el sistema — ya no más saltar entre programas en medio de un montaje.",
+  "The SubsDesigner 3D view and the FAR / LAR coverage calculation changed how I plan my subwoofer arrays.":"La vista 3D de SubsDesigner y el cálculo de cobertura FAR / LAR cambiaron cómo planeo mis arreglos de subwoofers.",
+  "FOH Engineer":"Ingeniero de FOH","System Technician":"Técnico de sistemas","Live Sound Engineer":"Ingeniero de sonido en vivo",
+  "Site visits":"Visitas al sitio","Demo downloads":"Descargas del demo","Plugin downloads":"Descargas de plugins",
   "Coming soon":"Próximamente",
   "Beta plugins":"Plugins beta",
   "Download for Mac (.pkg)":"Descargar para Mac (.pkg)","Download for Windows (.exe)":"Descargar para Windows (.exe)",
@@ -855,7 +883,7 @@ var ATTR_EN_ES = {
   "Collage of real RFVEKTRA screenshots: transfer function, coverage design, 3D mapping and the ENGINES panel":"Collage de capturas reales de RFVEKTRA: función de transferencia, diseño de cobertura, mapeo 3D y el panel ENGINES",
   "Video: Live Spectrum":"Video: Espectro en vivo","Video: Measure with Music":"Video: Mide con música",
   "Explainer video: Transfer Function":"Video explicativo: Función de transferencia","Explainer video: DSP Live":"Video explicativo: DSP Live","Explainer video: System Designer":"Video explicativo: System Designer","Explainer video: Engines":"Video explicativo: Engines","Explainer video: FAR / LAR":"Video explicativo: FAR / LAR","Explainer video: DSP Matrix":"Video explicativo: DSP Matrix","Explainer video: Auto EQ":"Video explicativo: Auto EQ","Explainer video: SubsDesigner":"Video explicativo: SubsDesigner",
-  "Tutorial video: Auto EQ":"Video tutorial: Auto EQ","Tutorial video: Auto FIR":"Video tutorial: Auto FIR","Tutorial video: Finder":"Video tutorial: Finder",
+  "Tutorial video: Auto EQ":"Video tutorial: Auto EQ","Tutorial video: Auto FIR":"Video tutorial: Auto FIR","Tutorial video: Finder":"Video tutorial: Finder",  "5 out of 5 stars":"5 de 5 estrellas","Site visits counter":"Contador de visitas al sitio",
   "Play video: Transfer Function":"Reproducir video: Función de transferencia","Play video: Live Spectrum":"Reproducir video: Espectro en vivo","Play video: Auto EQ":"Reproducir video: Auto EQ","Play video: DSP Matrix":"Reproducir video: DSP Matrix","Play video: Measure with Music":"Reproducir video: Mide con música","Play video: DSP Live":"Reproducir video: DSP Live","Play video: System Designer":"Reproducir video: System Designer","Play video: Engines":"Reproducir video: Engines","Play video: FAR / LAR":"Reproducir video: FAR / LAR","Play video: SubsDesigner":"Reproducir video: SubsDesigner","Play video: Auto FIR":"Reproducir video: Auto FIR","Play video: Finder":"Reproducir video: Finder",
   "Real RFVEKTRA System Suite interface full screen: impulse, phase and magnitude plots, traces panel, Auto Align window with delay and polarity, and SPL meter":"Interfaz real de RFVEKTRA System Suite a pantalla completa: gráficos de impulso, fase y magnitud, panel de trazas, ventana Auto Align con retardo y polaridad, y medidor SPL",
   "RFVEKTRA live analyzer: impulse, phase and magnitude plots with TOPS trace, traces panel, SPL meter and generator":"Analizador en vivo de RFVEKTRA: gráficos de impulso, fase y magnitud con traza TOPS, panel de trazas, medidor SPL y generador",
@@ -969,6 +997,39 @@ document.querySelectorAll('.copy-btn').forEach(function(btn){
     } else { fallback(); showDone(); }
   });
 });
+</script>
+
+<script>
+/* Live download counters — real numbers from the GitHub Releases API.
+   Demo = RF_VEKTRA_SYSTEM_SUITE assets on the rfvectors-windows + rfvectors-mac tags.
+   Plugins = RF_AUDIO_PRO assets on the latest full release. Falls back to the
+   last verified counts (141 demo / 19 plugins, checked 2026-12-01) if the API fails. */
+(function(){
+  var demoEl = document.getElementById('demo-downloads');
+  var plugEl = document.getElementById('plugin-downloads');
+  if(!demoEl && !plugEl) return;
+  function sumAssets(list, prefix){
+    var t = 0;
+    (list || []).forEach(function(a){ if(!prefix || (a.name || '').indexOf(prefix) === 0){ t += a.download_count || 0; } });
+    return t;
+  }
+  function get(url){ return fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+  Promise.all([
+    get('https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases/tags/rfvectors-windows').catch(function(){ return null; }),
+    get('https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases/tags/rfvectors-mac').catch(function(){ return null; }),
+    get('https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases/latest').catch(function(){ return null; })
+  ]).then(function(res){
+    var win = res[0], mac = res[1], latest = res[2];
+    if(demoEl && win && mac){
+      var n = sumAssets(win.assets, 'RF_VEKTRA_SYSTEM_SUITE') + sumAssets(mac.assets, 'RF_VEKTRA_SYSTEM_SUITE_Mac.pkg');
+      if(n > 0) demoEl.textContent = n.toLocaleString('en-US');
+    }
+    if(plugEl && latest){
+      var p = sumAssets(latest.assets, 'RF_AUDIO_PRO');
+      if(p > 0) plugEl.textContent = p.toLocaleString('en-US');
+    }
+  }).catch(function(){ /* keep fallback numbers */ });
+})();
 </script>
 
 <script>
