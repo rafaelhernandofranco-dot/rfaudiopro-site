@@ -702,7 +702,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
       <p class="demo-note">The download starts in a new tab — check your Downloads folder.</p>
       <div class="stats-row">
         <div class="stat"><span class="stat-num"><img src="https://visitor-badge.laobi.icu/badge?page_id=rafaelhernandofranco-dot.rfaudiopro" alt="Site visits counter" loading="lazy" onerror="this.parentNode.textContent='—'"></span><span class="stat-label">Site visits</span></div>
-        <div class="stat"><span class="stat-num" id="demo-downloads">141</span><span class="stat-label">Demo downloads</span></div>
+        <div class="stat"><span class="stat-num" id="demo-downloads">255</span><span class="stat-label">Demo downloads</span></div>
         <div class="stat"><span class="stat-num" id="plugin-downloads">19</span><span class="stat-label">Plugin downloads</span></div>
       </div>
 
@@ -1023,9 +1023,12 @@ document.querySelectorAll('.copy-btn').forEach(function(btn){
 
 <script>
 /* Live download counters — real numbers from the GitHub Releases API.
-   Demo = RF_VEKTRA_SYSTEM_SUITE assets on the rfvectors-windows + rfvectors-mac tags.
+   Demo = all RF_VEKTRA_SYSTEM_SUITE assets (Windows + Mac, every version) summed
+   across every release in the updates repo, so replacing one file never drops
+   the total the way the old two-tag sum did. Verified 255 on 2026-12-07.
    Plugins = RF_AUDIO_PRO assets on the latest full release. Falls back to the
-   last verified counts (141 demo / 19 plugins, checked 2026-12-01) if the API fails. */
+   last verified counts (255 demo, checked 2026-12-07 / 19 plugins, checked
+   2026-12-01) if the API fails. */
 (function(){
   var demoEl = document.getElementById('demo-downloads');
   var plugEl = document.getElementById('plugin-downloads');
@@ -1037,13 +1040,13 @@ document.querySelectorAll('.copy-btn').forEach(function(btn){
   }
   function get(url){ return fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
   Promise.all([
-    get('https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases/tags/rfvectors-windows').catch(function(){ return null; }),
-    get('https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases/tags/rfvectors-mac').catch(function(){ return null; }),
+    get('https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases?per_page=100').catch(function(){ return null; }),
     get('https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases/latest').catch(function(){ return null; })
   ]).then(function(res){
-    var win = res[0], mac = res[1], latest = res[2];
-    if(demoEl && win && mac){
-      var n = sumAssets(win.assets, 'RF_VEKTRA_SYSTEM_SUITE') + sumAssets(mac.assets, 'RF_VEKTRA_SYSTEM_SUITE_Mac.pkg');
+    var all = res[0], latest = res[1];
+    if(demoEl && all){
+      var n = 0;
+      all.forEach(function(rel){ n += sumAssets(rel.assets, 'RF_VEKTRA_SYSTEM_SUITE'); });
       if(n > 0) demoEl.textContent = n.toLocaleString('en-US');
     }
     if(plugEl && latest){
