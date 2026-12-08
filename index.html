@@ -140,6 +140,14 @@ nav.main a.active{background:rgba(41,230,255,.22);color:var(--cyan);box-shadow:i
 .btn-dark{background:#eef4f6;color:#04060b}
 .btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
 .hero-note{font-size:13px;color:#8ba3b0;margin-top:16px}
+/* Holiday Sale banner + sale price (15% off until Dec 31, 2026) */
+.sale-banner{background:linear-gradient(90deg,rgba(255,122,26,.20),rgba(41,230,255,.12) 50%,rgba(255,122,26,.20));border-bottom:1px solid rgba(255,122,26,.45);text-align:center;padding:12px 16px}
+.sale-banner a{color:#fff;text-decoration:none;display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+.sale-banner a:hover{text-decoration:underline}
+.sale-badge{background:linear-gradient(120deg,#ffab52,#ff7a1a);color:#2a1602;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.06em;font-size:13px}
+.sale-tag{display:inline-block;background:linear-gradient(120deg,#ffab52,#ff7a1a);color:#2a1602;font-weight:800;font-size:13px;letter-spacing:.08em;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.price-amount s{font-size:.52em;color:#8ba3b0;font-weight:600;margin-left:10px}
+.sale-note{color:#ffb27a;font-weight:600;margin-top:-6px}
 .demo-note{font-size:13px;color:#8ba3b0;margin-top:14px}
 .coming-soon{font-size:32px;font-weight:800;letter-spacing:.06em;color:#29e6ff;margin-top:20px;text-shadow:0 0 24px rgba(41,230,255,.45)}
 /* Plugins: small button in the top nav + compact modal window (VEKTRA stays the star) */
@@ -381,6 +389,11 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
     </div>
   </header>
 
+  <!-- Holiday Sale: 15% off the full version until Dec 31, 2026 -->
+  <div class="sale-banner" role="note">
+    <a href="#comprar"><span class="sale-badge">🎄 HOLIDAY SALE</span><span>15% off the full version — now $510 (was $600) · Until December 31, 2026</span></a>
+  </div>
+
   <!-- Plugins: small window opened from the top nav -->
   <div class="plugins-modal-backdrop" id="plugins-modal" role="dialog" aria-modal="true" aria-labelledby="plugins-modal-title">
     <div class="plugins-modal">
@@ -412,7 +425,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
         <p>Analyze and measure audio systems in real time. Tune, verify and document your system with clear measurements, built for live and studio work.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#descargar">Free demo</a>
-          <a class="btn btn-buy" href="#comprar">Buy the full version — $600</a>
+          <a class="btn btn-buy" href="#comprar">Buy the full version — $510</a>
         </div>
         <p class="hero-note">Free demo available now · Full version with all features, license included</p>
       </div>
@@ -702,7 +715,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
       <p class="demo-note">The download starts in a new tab — check your Downloads folder.</p>
       <div class="stats-row">
         <div class="stat"><span class="stat-num"><img src="https://visitor-badge.laobi.icu/badge?page_id=rafaelhernandofranco-dot.rfaudiopro" alt="Site visits counter" loading="lazy" onerror="this.parentNode.textContent='—'"></span><span class="stat-label">Site visits</span></div>
-        <div class="stat"><span class="stat-num" id="demo-downloads">255</span><span class="stat-label">Demo downloads</span></div>
+        <div class="stat"><span class="stat-num" id="demo-downloads">253</span><span class="stat-label">Demo downloads</span></div>
         <div class="stat"><span class="stat-num" id="plugin-downloads">19</span><span class="stat-label">Plugin downloads</span></div>
       </div>
 
@@ -712,7 +725,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
           <tbody>
             <tr><th scope="row">Features</th><td>Limited</td><td class="check">All ✓</td></tr>
             <tr><th scope="row">License</th><td class="dash">— Not included</td><td class="check">License included ✓</td></tr>
-            <tr><th scope="row">Availability</th><td>Available for Windows and macOS</td><td>Available now — $600</td></tr>
+            <tr><th scope="row">Availability</th><td>Available for Windows and macOS</td><td>Available now — $510 · Holiday Sale (was $600)</td></tr>
           </tbody>
         </table>
       </div>
@@ -724,15 +737,17 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
       <div class="kicker">Purchase</div>
       <h2>Buy</h2>
       <div class="price-card">
-        <div class="price-amount">$600</div>
+        <span class="sale-tag">🎄 HOLIDAY SALE — 15% OFF</span>
+        <div class="price-amount">$510 <s>$600</s></div>
         <p class="price-terms">One-time payment · Lifetime license</p>
+        <p class="sale-note">Holiday Sale price — 15% off the regular $600, until December 31, 2026.</p>
         <div class="pay-options">
           <div class="pay-card">
-            <a class="btn btn-buy" href="https://paypal.me/Rafaelf10/600" target="_blank" rel="noopener">Pay with PayPal — $600</a>
+            <a class="btn btn-buy" href="https://paypal.me/Rafaelf10/510" target="_blank" rel="noopener">Pay with PayPal — $510</a>
           </div>
           <div class="pay-card">
-            <h3>Pay with Zelle — $600</h3>
-            <p>Send $600 via Zelle to:</p>
+            <h3>Pay with Zelle — $510</h3>
+            <p>Send $510 via Zelle to:</p>
             <div class="zelle-id"><code>rafaelhernandofranco@gmail.com</code><button type="button" class="copy-btn" data-copy="rafaelhernandofranco@gmail.com">Copy</button></div>
             <div class="zelle-id"><code>+1 (407) 928-4247</code><button type="button" class="copy-btn" data-copy="+1 (407) 928-4247">Copy</button></div>
           </div>
@@ -767,7 +782,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
       <div class="kicker">FAQ</div>
       <h2>Frequently asked questions</h2>
       <details><summary>When will the demo be available?</summary><p>Yes — the free demo is available now for Windows and macOS, in the download section on this page.</p></details>
-      <details><summary>How do I buy the full version?</summary><p><span>Pay $600 with PayPal or Zelle in the Purchase section above.</span> <span>After paying, email your Machine ID to</span> <a href="mailto:rafaelhernandofranco@gmail.com">rafaelhernandofranco@gmail.com</a> <span>and we'll send your perpetual license.</span></p></details>
+      <details><summary>How do I buy the full version?</summary><p><span>Pay $510 with PayPal or Zelle in the Purchase section above — Holiday Sale price, 15% off the regular $600 until December 31, 2026.</span> <span>After paying, email your Machine ID to</span> <a href="mailto:rafaelhernandofranco@gmail.com">rafaelhernandofranco@gmail.com</a> <span>and we'll send your perpetual license.</span></p></details>
       <details><summary>What systems does RFVEKTRA run on?</summary><p>On Windows and macOS. You need a compatible audio interface, and a measurement microphone is recommended.</p></details>
     </div>
   </section>
@@ -871,6 +886,15 @@ var EN_ES = {
   "Available now — $600":"Disponible ahora — $600",
   "Pay $600 with PayPal or Zelle in the Purchase section above.":"Paga $600 con PayPal o Zelle en la sección de Compra de arriba.",
   "Buy the full version — $600":"Comprar versión completa — $600",
+  "🎄 HOLIDAY SALE":"🎄 OFERTA NAVIDEÑA",
+  "15% off the full version — now $510 (was $600) · Until December 31, 2026":"15% de descuento en la versión completa — ahora $510 (antes $600) · Hasta el 31 de diciembre de 2026",
+  "🎄 HOLIDAY SALE — 15% OFF":"🎄 OFERTA NAVIDEÑA — 15% DE DESCUENTO",
+  "Holiday Sale price — 15% off the regular $600, until December 31, 2026.":"Precio de oferta navideña — 15% de descuento sobre los $600 habituales, hasta el 31 de diciembre de 2026.",
+  "Buy the full version — $510":"Comprar versión completa — $510",
+  "Available now — $510 · Holiday Sale (was $600)":"Disponible ahora — $510 · Oferta navideña (antes $600)",
+  "Pay with PayPal — $510":"Pagar con PayPal — $510","Pay with Zelle — $510":"Pagar con Zelle — $510",
+  "Send $510 via Zelle to:":"Envía $510 por Zelle a:",
+  "Pay $510 with PayPal or Zelle in the Purchase section above — Holiday Sale price, 15% off the regular $600 until December 31, 2026.":"Paga $510 con PayPal o Zelle en la sección de Compra de arriba — precio de oferta navideña, 15% de descuento sobre los $600 habituales hasta el 31 de diciembre de 2026.",
   "Copy":"Copiar","Copied":"Copiado",
   "9 functions · Real-time measurement · Windows & macOS · Lifetime license":"9 funciones · Medición en tiempo real · Windows y macOS · Licencia de por vida",
   "Coming soon: purchase available. Write to us for more information:":"Próximamente: compra disponible. Escríbenos para más información:",
@@ -1025,9 +1049,11 @@ document.querySelectorAll('.copy-btn').forEach(function(btn){
 /* Live download counters — real numbers from the GitHub Releases API.
    Demo = all RF_VEKTRA_SYSTEM_SUITE assets (Windows + Mac, every version) summed
    across every release in the updates repo, so replacing one file never drops
-   the total the way the old two-tag sum did. Verified 255 on 2026-12-07.
+   the total the way the old two-tag sum did. Verified 253 on 2026-12-07
+   (255 before the two Mac files were re-uploaded that afternoon, resetting
+   their 1+1 counts to 0).
    Plugins = RF_AUDIO_PRO assets on the latest full release. Falls back to the
-   last verified counts (255 demo, checked 2026-12-07 / 19 plugins, checked
+   last verified counts (253 demo, checked 2026-12-07 / 19 plugins, checked
    2026-12-01) if the API fails. */
 (function(){
   var demoEl = document.getElementById('demo-downloads');
