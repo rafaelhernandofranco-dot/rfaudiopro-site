@@ -790,7 +790,7 @@ details p{color:var(--muted);margin:0 0 14px;font-size:14.5px}
       <p class="demo-note">The download starts in a new tab — check your Downloads folder.</p>
       <div class="stats-row">
         <div class="stat"><span class="stat-num"><img src="https://visitor-badge.laobi.icu/badge?page_id=rafaelhernandofranco-dot.rfaudiopro" alt="Site visits counter" loading="lazy" onerror="this.parentNode.textContent='—'"></span><span class="stat-label">Site visits</span></div>
-        <div class="stat"><span class="stat-num" id="demo-downloads">253</span><span class="stat-label">Demo downloads</span></div>
+        <div class="stat"><span class="stat-num" id="demo-downloads">319</span><span class="stat-label">Demo downloads</span></div>
         <div class="stat"><span class="stat-num" id="plugin-downloads">19</span><span class="stat-label">Plugin downloads</span></div>
       </div>
 
@@ -1203,8 +1203,13 @@ document.querySelectorAll('.copy-btn').forEach(function(btn){
    (255 before the two Mac files were re-uploaded that afternoon, resetting
    their 1+1 counts to 0).
    Plugins = RF_AUDIO_PRO assets on the latest full release. Falls back to the
-   last verified counts (253 demo, checked 2026-12-07 / 19 plugins, checked
-   2026-12-01) if the API fails. */
+   last verified counts (319 demo, checked 2026-12-15 / 19 plugins, checked
+   2026-12-01) if the API fails.
+   Pagination: the updates repo had 72 releases on 2026-12-15 and grows with
+   every update Rafael publishes. GitHub returns at most 100 releases per
+   page, so fetch further pages whenever a page comes back full — otherwise
+   the oldest releases (and their downloads) silently fall out of the sum
+   once the repo passes 100 releases and the counter appears to drop. */
 (function(){
   var demoEl = document.getElementById('demo-downloads');
   var plugEl = document.getElementById('plugin-downloads');
@@ -1215,8 +1220,20 @@ document.querySelectorAll('.copy-btn').forEach(function(btn){
     return t;
   }
   function get(url){ return fetch(url).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+  function getAllReleases(){
+    var base = 'https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases?per_page=100&page=';
+    var all = [];
+    function next(page){
+      return get(base + page).then(function(list){
+        if(!list || !list.length) return all;
+        all = all.concat(list);
+        return list.length === 100 ? next(page + 1) : all;
+      });
+    }
+    return next(1);
+  }
   Promise.all([
-    get('https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases?per_page=100').catch(function(){ return null; }),
+    getAllReleases().catch(function(){ return null; }),
     get('https://api.github.com/repos/rafaelhernandofranco-dot/updates/releases/latest').catch(function(){ return null; })
   ]).then(function(res){
     var all = res[0], latest = res[1];
